@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Cash App</title>
+    <title>Earning Hunter App</title>
     
     <!-- Your New Ad Code -->
  <script src='//libtl.com/sdk.js' data-zone='9979902' data-sdk='show_9979902'></script>
@@ -45,7 +45,7 @@
 
     <!-- Authentication Section -->
     <div id="auth-section" class="min-h-screen p-6 flex-col justify-center main-page">
-        <h1 class="text-4xl font-bold text-center mb-2 text-accent">Real Cash</h1>
+        <h1 class="text-4xl font-bold text-center mb-2 text-accent">Earning Hunter</h1>
         <p class="text-center text-gray-400 mb-8">Login or Signup to continue</p>
         <div id="auth-container">
             <div id="login-view">
@@ -67,7 +67,7 @@
     <!-- Main App Container -->
     <div id="app-container" class="min-h-screen flex-col main-page">
         <header class="flex items-center justify-between p-4 sticky top-0 bg-opacity-80 backdrop-blur-md z-10 dark-bg">
-            <h1 class="text-xl font-bold">Real Cash</h1>
+            <h1 class="text-xl font-bold">Earning Hunter</h1>
             <div class="flex items-center space-x-4">
                 <div id="notification-bell" class="relative cursor-pointer">
                     <i data-lucide="bell" class="w-6 h-6"></i>
@@ -547,9 +547,9 @@
         }
         
         function shareReferralCode() {
-            const text = `Join Real Cash and earn money! Use my referral code to get a bonus: ${userData.referralCode}`;
+            const text = `Join Earning Hunter and earn money! Use my referral code to get a bonus: ${userData.referralCode}`;
             if (navigator.share) {
-                navigator.share({ title: 'Join Real Cash!', text: text, url: window.location.href })
+                navigator.share({ title: 'Join Earning Hunter!', text: text, url: window.location.href })
                     .catch((error) => console.error("Share failed:", error));
             } else {
                 copyReferralCode();
@@ -622,5 +622,6 @@
     </script>
 </body>
 </html>
+
 
 
