@@ -1,71 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lighting Border Heading</title>
+<title>Floating WhatsApp Button</title>
 <style>
 body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: #111;
+  margin: 0;
   font-family: Arial, sans-serif;
+  background: #111;
 }
 
 .heading {
   position: relative;
+  text-align: center;
   font-size: 32px;
   color: #fff;
-  padding: 20px 40px;
-  text-align: center;
-  border-radius: 15px;
-  z-index: 0;
-  overflow: hidden;
+  margin-top: 100px;
+  padding: 20px;
 }
 
-.heading::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    45deg,
-    #ff0000,
-    #ff9900,
-    #ffff00,
-    #00ff00,
-    #00ffff,
-    #0000ff,
-    #ff00ff,
-    #ff0000
-  );
-  background-size: 400%;
-  animation: rotate 5s linear infinite;
-  z-index: -1;
-  opacity: 0.7;
-  filter: blur(8px);
+/* Floating Button */
+.floating-btn {
+  position: fixed;
+  top: 20px; /* App এর উপরে স্থাপন */
+  left: 20px; /* বাম পাশে */
+  padding: 15px 25px;
+  background: #25D366;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  z-index: 1000;
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
+  transition: all 0.3s ease;
 }
 
-.heading span {
-  position: relative;
-  z-index: 1;
+.floating-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(37, 211, 102, 0.9);
 }
 
-@keyframes rotate {
-  0% { background-position: 0 0; }
-  100% { background-position: 400% 0; }
-}
 </style>
 </head>
 <body>
 
-<h1 class="heading">
-  <span>Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন</span>
-</h1>
+<h1 class="heading">Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন</h1>
+
+<a href="https://wa.me/8801305782675" class="floating-btn" target="_blank">
+  WhatsApp করুন
+</a>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Earning Hunter App</title>
@@ -687,6 +671,7 @@ body {
     </script>
 </body>
 </html>
+
 
 
 
