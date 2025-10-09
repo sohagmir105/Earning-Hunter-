@@ -3,38 +3,29 @@
 <head>
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lighting Border Button</title>
+<title>Lighting Border Heading</title>
 <style>
 body {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: #1a1a1a;
+  background: #111;
   font-family: Arial, sans-serif;
 }
 
-.whatsapp-btn {
+.heading {
   position: relative;
-  display: inline-block;
-  padding: 15px 30px;
+  font-size: 32px;
   color: #fff;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: bold;
-  background: #25D366; /* WhatsApp Green */
-  border-radius: 10px;
+  padding: 20px 40px;
+  text-align: center;
+  border-radius: 15px;
+  z-index: 0;
   overflow: hidden;
-  transition: 0.3s;
 }
 
-.whatsapp-btn:hover {
-  color: #25D366;
-  background: #fff;
-}
-
-.whatsapp-btn::before {
+.heading::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -54,12 +45,12 @@ body {
   );
   background-size: 400%;
   animation: rotate 5s linear infinite;
-  z-index: 0;
+  z-index: -1;
   opacity: 0.7;
-  filter: blur(5px);
+  filter: blur(8px);
 }
 
-.whatsapp-btn span {
+.heading span {
   position: relative;
   z-index: 1;
 }
@@ -72,9 +63,9 @@ body {
 </head>
 <body>
 
-<a href="https://wa.me/8801305782675" class="whatsapp-btn" target="_blank">
+<h1 class="heading">
   <span>Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন</span>
-</a>
+</h1>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Earning Hunter App</title>
@@ -696,6 +687,7 @@ body {
     </script>
 </body>
 </html>
+
 
 
 
