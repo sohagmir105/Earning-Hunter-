@@ -3,53 +3,64 @@
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Floating WhatsApp Button</title>
+<title>App Header with Button</title>
 <style>
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
 }
 
-.heading {
+.header-container {
   position: relative;
-  text-align: center;
-  font-size: 32px;
-  color: #fff;
-  margin-top: 100px;
-  padding: 20px;
+  background: #1a1a1a;
+  padding: 30px 40px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Button আর টেক্সটের মধ্যে স্পেস */
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+  max-width: 700px;
 }
 
-/* Floating Button */
-.floating-btn {
-  position: fixed;
-  top: 20px; /* App এর উপরে স্থাপন */
-  left: 20px; /* বাম পাশে */
+.whatsapp-btn {
   padding: 15px 25px;
   background: #25D366;
   color: #fff;
   font-weight: bold;
   border-radius: 10px;
   text-decoration: none;
-  z-index: 1000;
+  white-space: nowrap;
   box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
   transition: all 0.3s ease;
 }
 
-.floating-btn:hover {
+.whatsapp-btn:hover {
   transform: scale(1.1);
   box-shadow: 0 0 25px rgba(37, 211, 102, 0.9);
+}
+
+.header-text {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.5;
 }
 
 </style>
 </head>
 <body>
 
-<h1 class="heading">Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন</h1>
-
-<a href="https://wa.me/8801305782675" class="floating-btn" target="_blank">
-  WhatsApp করুন
-</a>
+<div class="header-container">
+  <a href="https://wa.me/8801305782675" class="whatsapp-btn" target="_blank">WhatsApp করুন</a>
+  <div class="header-text">
+    Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে <br>
+    WhatsApp করুন
+  </div>
+</div>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Earning Hunter App</title>
@@ -671,6 +682,7 @@ body {
     </script>
 </body>
 </html>
+
 
 
 
