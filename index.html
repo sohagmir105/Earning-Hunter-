@@ -10,7 +10,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #121212; color: #ffffff; }
         .dark-bg { background-color: #121212; }
@@ -34,111 +33,9 @@
             background-color: #ef4444; border-radius: 50%; border: 2px solid #121212; display: none;
         }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* 🔹 WhatsApp Promo Banner Styles */
-        /* Adjusted body margin/padding for the banner - will be overridden by .main-app padding-top */
-        .promo-banner {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 45px;
-            background-color: #000066;
-            border-bottom: 2px solid white;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            z-index: 9999;
-            box-shadow: 0 0 15px rgba(0, 0, 255, 0.6);
-            animation: glowBorder 2s ease-in-out infinite alternate;
-        }
-
-        /* 🔹 Glow Border Animation */
-        @keyframes glowBorder {
-            0% { box-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #25d366; }
-            100% { box-shadow: 0 0 20px #25d366, 0 0 40px #00f, 0 0 60px #25d366; }
-        }
-
-        /* 🔹 Scrolling Text */
-        .scroll-text {
-            white-space: nowrap;
-            color: #fff;
-            font-size: 16px;
-            font-weight: bold;
-            animation: scrollText 15s linear infinite;
-            padding-left: 100%;
-            font-family: "Noto Sans Bengali", sans-serif; /* Added Noto Sans Bengali here */
-        }
-
-        @keyframes scrollText {
-            from { transform: translateX(0%); }
-            to { transform: translateX(-100%); }
-        }
-
-        /* 🔹 WhatsApp Button */
-        .whatsapp-btn {
-            position: absolute;
-            right: 15px;
-            top: 6px;
-            background: linear-gradient(145deg, #25d366, #128C7E);
-            border: none;
-            border-radius: 30px;
-            padding: 8px 16px;
-            color: white;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-            transition: all 0.3s ease;
-            font-family: "Noto Sans Bengali", sans-serif; /* Added Noto Sans Bengali here */
-        }
-
-        .whatsapp-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 0 12px #25d366, 0 0 20px #128C7E;
-        }
-
-        /* 🔹 WhatsApp Number Box */
-        .number-box {
-            position: absolute;
-            bottom: -20px; /* Positioned below the banner */
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: white;
-            color: #000066;
-            border-radius: 10px;
-            padding: 3px 12px;
-            font-size: 14px;
-            font-weight: bold;
-            border: 1px solid #000066;
-            box-shadow: 0 0 10px rgba(37,211,102,0.5);
-            animation: glowNumber 2s infinite alternate;
-            font-family: "Noto Sans Bengali", sans-serif; /* Added Noto Sans Bengali here */
-        }
-
-        @keyframes glowNumber {
-            0% { box-shadow: 0 0 5px #25d366; }
-            100% { box-shadow: 0 0 15px #25d366, 0 0 25px #00f; }
-        }
-
-        /* Adjust main app container to move content below the fixed banner */
-        .max-w-md.mx-auto {
-            padding-top: 60px; /* Space for the banner + some margin */
-        }
     </style>
 </head>
 <body class="max-w-md mx-auto">
-
-    <!-- 🔹 Promo Banner -->
-    <div class="promo-banner">
-        <div class="scroll-text">
-            Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন
-        </div>
-        <button class="whatsapp-btn" onclick="window.open('https://wa.me/8801305782675', '_blank')">
-            WhatsApp
-        </button>
-        <div class="number-box">01305782675</div>
-    </div>
 
     <!-- App Loader -->
     <div id="loader" class="hidden fixed inset-0 dark-bg bg-opacity-75 flex items-center justify-center z-50">
@@ -291,14 +188,14 @@
 
     <script type="module">
         const firebaseConfig = {
-            apiKey: "AIzaSyDPgkv3_d-VAs117DNbRpOUwqZcGdM_MsA",
-            authDomain: "earning-hunters.firebaseapp.com",
-            databaseURL: "https://earning-hunters-default-rtdb.firebaseio.com",
-            projectId: "earning-hunters",
-            storageBucket: "earning-hunters.firebasestorage.app",
-            messagingSenderId: "70182680279",
-            appId: "1:70182680279:web:163742f6313f8c12f2e292"
-        };
+  apiKey: "AIzaSyDPgkv3_d-VAs117DNbRpOUwqZcGdM_MsA",
+  authDomain: "earning-hunters.firebaseapp.com",
+  databaseURL: "https://earning-hunters-default-rtdb.firebaseio.com",
+  projectId: "earning-hunters",
+  storageBucket: "earning-hunters.firebasestorage.app",
+  messagingSenderId: "70182680279",
+  appId: "1:70182680279:web:163742f6313f8c12f2e292"
+};
         
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
@@ -400,8 +297,8 @@
             profileNameEl.textContent = userData.name || 'No Name';
             profileEmailEl.textContent = userData.email || 'No Email';
             referralCodeEl.textContent = userData.referralCode || '...';
-            minWithdrawalInfoEl.textContent = `${appConfig.minWithdrawal || 5000}`; 
-            coinValueInfoEl.textContent = `${appConfig.coinValueCoins || 1000} Coins = Tk ${appConfig.coinValuebdt || 20}`;
+            minWithdrawalInfoEl.textContent = `${appConfig.minWithdrawal || 5000}`; / *Money Bag symbol moved to HTML */
+            coinValueInfoEl.textContent = `${appConfig.coinValueCoins || 1000} Coins = Tk ${appConfig.coinValueInr || 20}`;
             withdrawMethodSelect.innerHTML = '';
             (appConfig.paymentMethods || []).forEach(method => {
                 const option = document.createElement('option');
@@ -425,9 +322,9 @@
         function updateDynamicPaymentFields() {
             const selectedMethod = withdrawMethodSelect.value.toLowerCase();
             let placeholder = "Enter Details";
-            if (selectedMethod.includes('nagod')) placeholder = "Enter your Nagod Number";
+            if (selectedMethod.includes('Nagod')) placeholder = "Enter your Nagod Number";
             if (selectedMethod.includes('bkash')) placeholder = "Enter your bKash Number";
-            if (selectedMethod.includes('binance')) placeholder = "Enter your Binance ID";
+            if (selectedMethod.includes('Binance')) placeholder = "Enter your Binance ID";
             paymentDetailsContainer.innerHTML = `<input id="payment-detail-input" type="text" placeholder="${placeholder}" class="w-full p-3 rounded-lg input-field">`;
         }
 
@@ -521,4 +418,234 @@
             try {
                 const querySnapshot = await getDocs(q);
                 if (querySnapshot.empty) {
-                    listEl.innerHTML = '<p class="text-gray-400 text-
+                    listEl.innerHTML = '<p class="text-gray-400 text-center">No notifications available.</p>';
+                    return;
+                }
+                listEl.innerHTML = '';
+                querySnapshot.forEach(doc => {
+                    const msg = doc.data();
+                    const date = msg.createdAt ? msg.createdAt.toDate().toLocaleDateString() : 'N/A';
+                    listEl.innerHTML += `<div class="card-bg p-4 rounded-lg"><div class="flex justify-between items-center mb-1"><h3 class="font-bold">${msg.title}</h3><p class="text-xs text-gray-400">${date}</p></div><p class="text-sm text-gray-300">${msg.message}</p></div>`;
+                });
+                await updateDoc(doc(db, "users", currentUser.uid), { lastNotificationCheck: serverTimestamp() });
+            } catch (error) {
+                console.error("Error loading notifications:", error);
+                listEl.innerHTML = '<p class="text-red-400">Error loading notifications.</p>';
+            }
+        }
+
+        async function loadWithdrawalHistory() {
+            const historyList = document.getElementById('withdrawal-history-list');
+            historyList.innerHTML = '<p class="text-gray-400">Loading history...</p>';
+            const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), orderBy("requestedAt", "desc"));
+            try {
+                const querySnapshot = await getDocs(q);
+                if (querySnapshot.empty) {
+                    historyList.innerHTML = '<p class="text-gray-400 text-center">You haven\'t made any withdrawals yet.</p>';
+                    return;
+                }
+                historyList.innerHTML = '';
+                querySnapshot.forEach(doc => {
+                    const request = doc.data();
+                    const status = request.status;
+                    let statusColor = 'text-yellow-400';
+                    if (status === 'approved') statusColor = 'text-green-400';
+                    else if (status === 'rejected') statusColor = 'text-red-400';
+                    const date = request.requestedAt ? request.requestedAt.toDate().toLocaleDateString() : 'N/A';
+                    historyList.innerHTML += `<div class="card-bg p-3 rounded-lg flex items-center justify-between"><div><p class="font-semibold">${request.amount} Coins - ${request.method}</p><p class="text-xs text-gray-400">${date}</p></div><p class="font-bold ${statusColor} capitalize">${status}</p></div>`;
+                });
+            } catch (error) {
+                console.error("Error fetching withdrawal history: ", error);
+                historyList.innerHTML = '<p class="text-red-400 text-center">Error loading history.</p>';
+            }
+        }
+        
+        async function handleApplyReferralCode() {
+            if (userData.referredBy) return showAlert("You have already used a referral code.");
+            const codeInput = document.getElementById('enter-referral-code');
+            const code = codeInput.value.trim().toUpperCase();
+            if (!code) return showAlert("Please enter a code.");
+            if (code === userData.referralCode) return showAlert("You cannot use your own code.");
+            loader.style.display = 'flex';
+            await applyReferralBonus(code, true);
+            codeInput.value = '';
+            loader.style.display = 'none';
+        }
+
+        async function applyReferralBonus(referrerCode, isManualApply = false) {
+            const usersRef = collection(db, "users");
+            const q = query(usersRef, where("referralCode", "==", referrerCode));
+            try {
+                const querySnapshot = await getDocs(q);
+                if (!querySnapshot.empty) {
+                    const referrerDoc = querySnapshot.docs[0];
+                    const referrerRef = doc(db, "users", referrerDoc.id);
+                    const referrerData = referrerDoc.data();
+                    await updateDoc(referrerRef, { balance: (referrerData.balance || 0) + 100 });
+                    const newUserRef = doc(db, "users", currentUser.uid);
+                    await updateDoc(newUserRef, { balance: (userData.balance || 0) + 100, referredBy: referrerCode });
+                    userData.balance += 100; userData.referredBy = referrerCode;
+                    updateUI();
+                    if(isManualApply) showAlert("Code applied successfully! You have received 100 coins.");
+                } else {
+                    if(isManualApply) showAlert("Invalid referral code.");
+                }
+            } catch(error) {
+                console.error("Error applying referral bonus: ", error);
+                if(isManualApply) showAlert("Error applying code.");
+            }
+        }
+
+        async function updateBalance(amount) {
+            if (!currentUser) return;
+            const newBalance = (userData.balance || 0) + amount;
+            const userRef = doc(db, "users", currentUser.uid);
+            await updateDoc(userRef, { balance: newBalance });
+            userData.balance = newBalance;
+            updateUI();
+        }
+
+        async function handleWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const method = document.getElementById('withdraw-method').value;
+            const paymentDetailInput = document.getElementById('payment-detail-input');
+            const paymentDetail = paymentDetailInput ? paymentDetailInput.value.trim() : '';
+            const minWithdrawal = appConfig.minWithdrawal || 5000;
+
+            if (!amount || amount <= 0) return showAlert("Please enter a valid amount.");
+            if (amount < minWithdrawal) return showAlert(`Minimum withdrawal is ${minWithdrawal} coins.`);
+            if (amount > userData.balance) return showAlert("Insufficient balance.");
+            if (!paymentDetail) return showAlert("Please enter payment details (e.g., Nagod Number or bKash Number or Binance id).");
+
+            loader.style.display = 'flex';
+            try {
+                await updateBalance(-amount);
+                await addDoc(collection(db, "withdrawals"), {
+                    userId: currentUser.uid, userName: userData.name, userEmail: userData.email,
+                    amount: amount, method: method, paymentDetail: paymentDetail, status: "pending", requestedAt: serverTimestamp()
+                });
+                showAlert("Withdrawal request submitted successfully!");
+                document.getElementById('withdraw-amount').value = '';
+                paymentDetailInput.value = '';
+                loadWithdrawalHistory();
+            } catch (error) {
+                showAlert("Error submitting request: " + error.message);
+                await updateBalance(amount); // Refund if error
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function copyReferralCode() {
+            const textToCopy = referralCodeEl.textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showAlert("Referral code copied!");
+            }).catch(err => {
+                showAlert("Failed to copy code.");
+            });
+        }
+        
+        function shareReferralCode() {
+            const text = `Join Earning Hunter and earn money! Use my referral code to get a bonus: ${userData.referralCode}`;
+            if (navigator.share) {
+                navigator.share({ title: 'Join Earning Hunter!', text: text, url: window.location.href })
+                    .catch((error) => console.error("Share failed:", error));
+            } else {
+                copyReferralCode();
+                showAlert("Share feature is not available. Referral code has been copied instead!");
+            }
+        }
+
+        window.claimReward = async function(taskType) {
+            const today = new Date().toISOString().split('T')[0];
+            const userRef = doc(db, "users", currentUser.uid);
+
+            if (userData.lastAdWatchDate !== today) {
+                await updateDoc(userRef, { dailyAdCount: 0, lastAdWatchDate: today });
+                userData.dailyAdCount = 0;
+                userData.lastAdWatchDate = today;
+            }
+
+            if (userData.dailyAdCount >= (appConfig.dailyAdLimit || 10)) {
+                return showAlert("You have reached your daily ad watch limit.");
+            }
+            
+            if (typeof window.show_9979902 !== 'function') {
+                return showAlert("Ad service is currently unavailable. Please try again later.");
+            }
+            
+            let adPromise;
+            loader.style.display = 'flex';
+            try {
+                 switch(taskType) {
+                    case 'interstitial': adPromise = window.show_9979902(); break;
+                    case 'popup': adPromise = window.show_9979902('pop'); break;
+                    case 'inApp': adPromise = window.show_9979902({ type: 'inApp', inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false } }); break;
+                    case 'miniApp': adPromise = window.show_9979902(); break;
+                    default: return;
+                }
+                
+                await adPromise;
+
+                const newCount = (userData.dailyAdCount || 0) + 1;
+                await updateDoc(userRef, { dailyAdCount: newCount });
+                userData.dailyAdCount = newCount;
+                
+                let rewardAmount = 0;
+                if (taskType === 'miniApp') rewardAmount = 100;
+                else if (taskType !== 'inApp') rewardAmount = 50;
+
+                if (rewardAmount > 0) {
+                    await updateBalance(rewardAmount);
+                    showAlert(`Congratulations! You have won ${rewardAmount} coins.`);
+                }
+                updateAdsLeftCount();
+
+            } catch(e) {
+                console.error("Ad error:", e);
+                showAlert('Could not show ad. Please try again later.');
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function showAlert(message) {
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('custom-alert').classList.remove('hidden');
+            document.getElementById('alert-ok-btn').onclick = () => {
+                document.getElementById('custom-alert').classList.add('hidden');
+            };
+        }
+        window.showAlert = showAlert;
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
