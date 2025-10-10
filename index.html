@@ -3,240 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Earning Hunter App</title>
+<title>Earning Hunter Web App</title>
 
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-
-<!-- Firebase SDK -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-  import { getFirestore, doc, getDoc, updateDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
-  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
-
-  // 🔹 তোমার Firebase config বসাও এখানে
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_AUTH_DOMAIN",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_STORAGE_BUCKET",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
-
-  let currentUser = null;
-  let userData = {};
-  let appConfig = {};
-</script>
-
+<!-- 🔹 WhatsApp Promo Banner Styles -->
 <style>
   body {
-    font-family: "Noto Sans Bengali", sans-serif;
-    background-color: #f9f9f9;
-    color: #111;
     margin: 0;
     padding: 0;
+    background-color: #f1f1f1;
+    font-family: "Noto Sans Bengali", sans-serif;
   }
 
-  .loader {
-    display: none;
+  /* 🔹 Promo Banner Box */
+  .promo-banner {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border: 5px solid #ddd;
-    border-top: 5px solid #000066;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background-color: #000066;
+    border-bottom: 2px solid white;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
     z-index: 9999;
+    box-shadow: 0 0 15px rgba(0, 0, 255, 0.6);
+    animation: glowBorder 2s ease-in-out infinite alternate;
   }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
+  /* 🔹 Glow Border Animation */
+  @keyframes glowBorder {
+    0% {
+      box-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #25d366;
+    }
+    100% {
+      box-shadow: 0 0 20px #25d366, 0 0 40px #00f, 0 0 60px #25d366;
+    }
   }
 
-  .alert-box {
-    position: fixed;
-    top: 50%;
+  /* 🔹 Scrolling Text */
+  .scroll-text {
+    white-space: nowrap;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    animation: scrollText 15s linear infinite;
+    padding-left: 100%;
+  }
+
+  @keyframes scrollText {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* 🔹 WhatsApp Button */
+  .whatsapp-btn {
+    position: absolute;
+    right: 15px;
+    top: 6px;
+    background: linear-gradient(145deg, #25d366, #128C7E);
+    border: none;
+    border-radius: 30px;
+    padding: 8px 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .whatsapp-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px #25d366, 0 0 20px #128C7E;
+  }
+
+  /* 🔹 WhatsApp Number Box */
+  .number-box {
+    position: absolute;
+    bottom: -20px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    border: 2px solid #000066;
+    transform: translateX(-50%);
+    background-color: white;
+    color: #000066;
     border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
-    z-index: 10000;
+    padding: 3px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #000066;
+    box-shadow: 0 0 10px rgba(37,211,102,0.5);
+    animation: glowNumber 2s infinite alternate;
   }
 
-  .hidden {
-    display: none;
+  @keyframes glowNumber {
+    0% { box-shadow: 0 0 5px #25d366; }
+    100% { box-shadow: 0 0 15px #25d366, 0 0 25px #00f; }
+  }
+
+  /* 🔹 Main App Layout Adjust */
+  .main-app {
+    padding-top: 60px; /* Banner নিচে জায়গা */
+    text-align: center;
+  }
+
+  button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #000066;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #25d366;
   }
 </style>
 </head>
-<body class="text-center">
 
-  <div class="loader" id="loader"></div>
+<body>
 
-  <!-- Header -->
-  <div class="bg-[#000066] text-white py-3 text-xl font-bold">
-    🪙 Earning Hunter App
-  </div>
-
-  <!-- Balance Section -->
-  <div class="mt-4">
-    <h2 class="text-lg font-bold">Current Balance: <span id="balance">0</span> Coins</h2>
-    <p class="text-sm text-gray-500">Watch ads & earn more!</p>
-  </div>
-
-  <!-- Daily Reward Button -->
-  <div class="mt-4">
-    <button onclick="claimReward('daily')" class="bg-green-600 text-white px-5 py-2 rounded-md font-semibold hover:bg-green-700">
-      🎁 Claim Daily Reward
+  <!-- 🔹 Promo Banner -->
+  <div class="promo-banner">
+    <div class="scroll-text">
+      Telegram Mini App + Monetag দিয়ে ইনকাম করতে চাইলে WhatsApp করুন
+    </div>
+    <button class="whatsapp-btn" onclick="window.location.href='https://wa.me/8801305782675'">
+      WhatsApp
     </button>
+    <div class="number-box">01305782675</div>
   </div>
 
-  <!-- Withdrawal Section -->
-  <div class="mt-6">
-    <button onclick="handleWithdrawal()" class="bg-[#000066] text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800">
-      💵 Withdraw Coins
-    </button>
+  <!-- 🔹 Main Web App -->
+  <div class="main-app">
+    <h2>Welcome to Earning Hunter Web App</h2>
+    <p>আপনার রেফারেল কোড ব্যবহার করে ইনকাম শুরু করুন!</p>
+
+    <button onclick="generateReferral()">রেফারেল কোড তৈরি করুন</button>
+    <button onclick="copyReferralCode()">কোড কপি করুন</button>
+    <button onclick="shareReferralCode()">শেয়ার করুন</button>
+    <button onclick="claimReward()">রিওয়ার্ড নিন</button>
+
+    <p id="referralDisplay" style="font-weight:bold; color:#000066;"></p>
   </div>
 
-  <!-- Referral Section -->
-  <div class="mt-6">
-    <h3 class="text-lg font-bold">Your Referral Code:</h3>
-    <p id="referral-code" class="bg-gray-200 p-2 rounded-md inline-block text-lg">ABC123</p><br>
-    <button onclick="copyReferralCode()" class="bg-green-500 text-white px-3 py-1 rounded-md m-1">📋 Copy</button>
-    <button onclick="shareReferralCode()" class="bg-blue-500 text-white px-3 py-1 rounded-md m-1">🔗 Share</button>
-  </div>
+  <!-- 🔹 JavaScript -->
+  <script>
+    let referralCode = "";
 
-  <!-- Custom Alert -->
-  <div id="custom-alert" class="alert-box hidden">
-    <p id="alert-message" class="mb-4 text-md font-semibold"></p>
-    <button id="alert-ok-btn" class="bg-[#000066] text-white px-4 py-2 rounded-md">OK</button>
-  </div>
-
-  <script type="module">
-    import { collection, getDocs, addDoc, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
-    import { onAuthStateChanged, getAuth } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
-
-    const loader = document.getElementById("loader");
-    const balanceEl = document.getElementById("balance");
-    const referralCodeEl = document.getElementById("referral-code");
-
-    // ✅ User Authentication
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        currentUser = user;
-        await loadUserData();
-      } else {
-        showAlert("Please log in to continue!");
-      }
-    });
-
-    async function loadUserData() {
-      loader.style.display = "block";
-      const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-      if (userDoc.exists()) {
-        userData = userDoc.data();
-        updateUI();
-      } else {
-        await updateDoc(doc(db, "users", currentUser.uid), { balance: 0 });
-        userData = { balance: 0 };
-      }
-      loader.style.display = "none";
+    function generateReferral() {
+      referralCode = "EH" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      document.getElementById("referralDisplay").innerText = "আপনার রেফারেল কোড: " + referralCode;
+      showAlert("✅ নতুন রেফারেল কোড তৈরি হয়েছে!");
     }
 
-    function updateUI() {
-      balanceEl.textContent = userData.balance || 0;
-      referralCodeEl.textContent = userData.referralCode || "ABC123";
-    }
-
-    async function updateBalance(amount) {
-      const newBalance = (userData.balance || 0) + amount;
-      await updateDoc(doc(db, "users", currentUser.uid), { balance: newBalance });
-      userData.balance = newBalance;
-      updateUI();
-    }
-
-    // ✅ Withdrawal Function
-    async function handleWithdrawal() {
-      if (!userData || (userData.balance || 0) < 500) {
-        return showAlert("Minimum 500 coins required for withdrawal.");
-      }
-
-      loader.style.display = 'block';
-      try {
-        await addDoc(collection(db, "withdrawals"), {
-          uid: currentUser.uid,
-          amount: userData.balance,
-          status: "Pending",
-          date: new Date().toISOString()
-        });
-        await updateDoc(doc(db, "users", currentUser.uid), { balance: 0 });
-        userData.balance = 0;
-        updateUI();
-        showAlert("Withdrawal request submitted successfully! You will receive your payment soon.");
-      } catch (error) {
-        console.error("Error submitting withdrawal: ", error);
-        showAlert("Error submitting withdrawal request.");
-      } finally {
-        loader.style.display = 'none';
-      }
-    }
-
-    // ✅ Referral Copy & Share
     function copyReferralCode() {
-      const code = referralCodeEl.textContent.trim();
-      navigator.clipboard.writeText(code);
-      showAlert("Referral code copied!");
+      if (!referralCode) return showAlert("❌ আগে কোড তৈরি করুন!");
+      navigator.clipboard.writeText(referralCode);
+      showAlert("📋 কোড কপি হয়েছে!");
     }
 
     function shareReferralCode() {
-      const code = referralCodeEl.textContent.trim();
-      const shareText = `Join Earning Hunter App and earn free coins! Use my referral code: ${code}`;
-      if (navigator.share) {
-        navigator.share({ title: "Earning Hunter App", text: shareText, url: window.location.href });
-      } else {
-        navigator.clipboard.writeText(shareText);
-        showAlert("Referral link copied!");
-      }
+      if (!referralCode) return showAlert("❌ আগে কোড তৈরি করুন!");
+      const text = "আমার রেফারেল কোড ব্যবহার করুন এবং ইনকাম করুন: " + referralCode;
+      const url = "https://t.me/share/url?url=https://earninghunter.com&text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
     }
 
-    // ✅ Alert Box
+    function claimReward() {
+      showAlert("🎉 অভিনন্দন! আপনি সফলভাবে রিওয়ার্ড ক্লেইম করেছেন!");
+    }
+
     function showAlert(message) {
-      const alertBox = document.getElementById('custom-alert');
-      const alertMsg = document.getElementById('alert-message');
-      alertMsg.textContent = message;
-      alertBox.classList.remove('hidden');
-      document.getElementById('alert-ok-btn').onclick = () => alertBox.classList.add('hidden');
-    }
-
-    // ✅ Claim Reward
-    async function claimReward(type) {
-      if (!userData) return showAlert("Please log in first.");
-      const today = new Date().toISOString().split('T')[0];
-      if (userData.lastAdWatchDate !== today) {
-        userData.dailyAdCount = 0;
-        userData.lastAdWatchDate = today;
-      }
-      if (userData.dailyAdCount >= (appConfig.dailyAdLimit || 100)) {
-        return showAlert("Daily ad limit reached. Try again tomorrow!");
-      }
-      userData.dailyAdCount += 1;
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        dailyAdCount: userData.dailyAdCount,
-        lastAdWatchDate: today
-      });
-      await updateBalance(50);
-      showAlert("You earned 50 coins!");
+      alert(message);
     }
   </script>
+
 </body>
 </html>
